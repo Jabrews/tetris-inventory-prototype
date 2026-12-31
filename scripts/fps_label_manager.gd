@@ -1,6 +1,7 @@
 extends Node
 
 # components
+# 
 @onready var fps_label: Label = $Label
 
 
