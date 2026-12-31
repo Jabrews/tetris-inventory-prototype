@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://d3ud0wbxh5dmp"]
+
+[ext_resource type="Script" uid="uid://bsr6wjkegkf41" path="res://scripts/distributor/distributor_manager/distributor_manager.gd" id="1_wpor1"]
+[ext_resource type="Script" uid="uid://ktxdo1feilbe" path="res://scripts/distributor/distributor_manager/handle_hover_avaible.gd" id="2_d0yw6"]
+[ext_resource type="Script" uid="uid://5as7tr50ya3e" path="res://scripts/distributor/distributor_manager/handle_call_default_focus.gd" id="3_1tc53"]
+
+[node name="DistributorManager" type="Control" unique_id=425142878]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_wpor1")
+
+[node name="Logic" type="Node" parent="." unique_id=761973286]
+
+[node name="HandleHoverAvailable" type="Node" parent="Logic" unique_id=1808900335]
+script = ExtResource("2_d0yw6")
+
+[node name="HandleCallDefaultFocus" type="Node" parent="Logic" unique_id=990512777]
+script = ExtResource("3_1tc53")
+
+[node name="DistributorItemParent" type="HBoxContainer" parent="." unique_id=2088073039]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.225
+anchor_top = 0.0055555557
+anchor_right = 0.725
+anchor_bottom = 0.22777778
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 60
+alignment = 1
+metadata/_edit_use_anchors_ = true

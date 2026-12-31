@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://da4dnx3hac2j4"]
+
+[ext_resource type="Script" uid="uid://juni268fku7o" path="res://scripts/inventory_item/contained_inv_item/contained_inv_item.gd" id="1_nlxmj"]
+[ext_resource type="Script" uid="uid://bow1qtvddnstl" path="res://scripts/inventory_item/contained_inv_item/handle_mouse_hover.gd" id="2_nlxmj"]
+[ext_resource type="Texture2D" uid="uid://bfaadl6disktj" path="res://models/inventory_items/border/border.png" id="3_fou1q"]
+[ext_resource type="Script" uid="uid://cboc3pmssersa" path="res://scripts/inventory_item/contained_inv_item/handle_create_drag.gd" id="3_kh246"]
+[ext_resource type="Shader" uid="uid://stbtbfjygoqh" path="res://scripts/inventory_item/contained_inv_item/border_shader.gdshader" id="3_r5chd"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_nlxmj"]
+shader = ExtResource("3_r5chd")
+shader_parameter/low_opacity = 0.50000002375
+shader_parameter/high_opacity = 1.0
+shader_parameter/interval = 1.00000004680148
+
+[node name="ContainedInvItem" type="Control" unique_id=1870877085]
+layout_mode = 3
+anchors_preset = 0
+focus_mode = 2
+script = ExtResource("1_nlxmj")
+
+[node name="Logic" type="Node" parent="." unique_id=17439630]
+
+[node name="HandleMouseHover" type="Node" parent="Logic" unique_id=684726775]
+script = ExtResource("2_nlxmj")
+
+[node name="HandleCreateDrag" type="Node" parent="Logic" unique_id=51437945]
+script = ExtResource("3_kh246")
+
+[node name="ImgRect" type="TextureRect" parent="." unique_id=1771398697]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+mouse_filter = 2
+
+[node name="BorderPatchRect" type="NinePatchRect" parent="." unique_id=393618536]
+visible = false
+texture_filter = 1
+material = SubResource("ShaderMaterial_nlxmj")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_fou1q")
+region_rect = Rect2(0, 0, 32, 32)
+patch_margin_left = 6
+patch_margin_top = 6
+patch_margin_right = 6
+patch_margin_bottom = 6
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1

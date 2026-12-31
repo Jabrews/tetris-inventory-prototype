@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://7c5j8u3jg14d"]
+
+[ext_resource type="Script" uid="uid://bxgufb3gjo0vi" path="res://scripts/inventory_grid/inv_grid_block/inv_grid_block.gd" id="1_pgqyl"]
+[ext_resource type="Texture2D" uid="uid://cuw2ufqqy64ei" path="res://models/grid_block/grid_block.png" id="1_tjabk"]
+[ext_resource type="Script" uid="uid://dg77vjuy7bb5k" path="res://scripts/inventory_grid/inv_grid_block/handle_drag_hover.gd" id="2_myy2p"]
+
+[node name="InvGridBlock" type="Control" unique_id=1359950008]
+custom_minimum_size = Vector2(32, 32)
+custom_maximum_size = Vector2(32, 32)
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -16.0
+offset_top = -16.0
+offset_right = 16.0
+offset_bottom = 16.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_pgqyl")
+
+[node name="Logic" type="Node" parent="." unique_id=1594122211]
+
+[node name="HandleDragHover" type="Node" parent="Logic" unique_id=1529827251]
+script = ExtResource("2_myy2p")
+
+[node name="GridBlock" type="TextureRect" parent="." unique_id=599214248]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("1_tjabk")
+
+[node name="DetectRect" type="ColorRect" parent="." unique_id=873527537]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.25
+anchor_top = 0.21875
+anchor_right = 0.75
+anchor_bottom = 0.78125
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0)
+
+[node name="DetermineRects" type="Control" parent="." unique_id=407410762]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="AcceptRect" type="ColorRect" parent="DetermineRects" unique_id=1140721528]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.01666665, 1, 0, 0.25490198)
+
+[node name="DenyRect" type="ColorRect" parent="DetermineRects" unique_id=330941901]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 0, 0, 0.58431375)

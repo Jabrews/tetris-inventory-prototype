@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://cyws6oaoutugl"]
+
+[ext_resource type="FontFile" uid="uid://c4wgwcff60h2g" path="res://models/font/font_1.ttf" id="3_7ykc4"]
+[ext_resource type="Script" uid="uid://bhyo8yw162mvh" path="res://scripts/fps_label_manager.gd" id="3_pu3yx"]
+[ext_resource type="PackedScene" uid="uid://d10spjxj6yf0a" path="res://scenes/inventory_grid/inv_grid_manager/inv_grid_manager.tscn" id="5_gubc5"]
+[ext_resource type="PackedScene" uid="uid://d3ud0wbxh5dmp" path="res://scenes/distributor/distributor_manager/distributor_manager.tscn" id="6_rt2n2"]
+
+[node name="MainScene" type="Control" unique_id=1083772773]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BG" type="ColorRect" parent="." unique_id=173330451]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 19
+size_flags_vertical = 19
+color = Color(1, 0.3647059, 1, 0.12156863)
+
+[node name="DistributorManager" parent="." unique_id=425142878 instance=ExtResource("6_rt2n2")]
+layout_mode = 1
+
+[node name="InvGridManager" parent="." unique_id=1025785325 instance=ExtResource("5_gubc5")]
+layout_mode = 1
+
+[node name="ParentInvDragItem" type="Control" parent="." unique_id=1117749139]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="FpsLabelManager" type="Control" parent="." unique_id=350546721]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 0.05
+grow_horizontal = 2
+script = ExtResource("3_pu3yx")
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="FpsLabelManager" unique_id=413080169]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -15.0
+offset_right = 270.0
+offset_bottom = 15.0
+grow_vertical = 2
+offset_transform_enabled = true
+theme_override_fonts/font = ExtResource("3_7ykc4")
+theme_override_font_sizes/font_size = 20
+text = "FPS- 100"
+horizontal_alignment = 1
+vertical_alignment = 1
