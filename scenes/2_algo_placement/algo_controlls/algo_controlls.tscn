@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://b7dm22px8bovi"]
+
+[ext_resource type="PackedScene" uid="uid://2foyrs3vrfo3" path="res://scenes/2_algo_placement/algo_controlls/add_item_btn.tscn" id="1_f0xc4"]
+[ext_resource type="PackedScene" uid="uid://buerw7d2fej32" path="res://scenes/2_algo_placement/algo_controlls/algo_type_btn.tscn" id="2_dfpsx"]
+
+[node name="AlgoControlls" type="Control" unique_id=823773425]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Logic" type="Node" parent="." unique_id=1659609801]
+
+[node name="ControllsHBox" type="HBoxContainer" parent="." unique_id=684354186]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 0.13872223
+offset_bottom = 0.11999512
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="AddItemButtonsMargin" type="MarginContainer" parent="ControllsHBox" unique_id=154669867]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="AddItemButtonsHBox" type="HBoxContainer" parent="ControllsHBox/AddItemButtonsMargin" unique_id=1861059917]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="AddItemBtn" parent="ControllsHBox/AddItemButtonsMargin/AddItemButtonsHBox" unique_id=1729478537 instance=ExtResource("1_f0xc4")]
+layout_mode = 2
+
+[node name="AddItemBtn2" parent="ControllsHBox/AddItemButtonsMargin/AddItemButtonsHBox" unique_id=655794511 instance=ExtResource("1_f0xc4")]
+layout_mode = 2
+item_type = "medkit"
+
+[node name="AddItemBtn3" parent="ControllsHBox/AddItemButtonsMargin/AddItemButtonsHBox" unique_id=1006724235 instance=ExtResource("1_f0xc4")]
+layout_mode = 2
+item_type = "rock"
+
+[node name="ColorRect" type="ColorRect" parent="ControllsHBox" unique_id=751127887]
+custom_minimum_size = Vector2(5, 60)
+custom_maximum_size = Vector2(5, 60)
+layout_mode = 2
+size_flags_vertical = 4
+color = Color(0, 0, 0, 1)
+
+[node name="AlgoTypeMargin" type="MarginContainer" parent="ControllsHBox" unique_id=511732460]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="AlgoTypeBtn" parent="ControllsHBox/AlgoTypeMargin" unique_id=167495134 instance=ExtResource("2_dfpsx")]
+layout_mode = 2

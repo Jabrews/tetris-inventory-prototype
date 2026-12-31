@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="TetrisInventoryProto"
-run/main_scene="uid://cyws6oaoutugl"
+run/main_scene="uid://b8bnevcb2irv2"
 config/features=PackedStringArray("4.8", "Forward Plus")
 
 [autoload]

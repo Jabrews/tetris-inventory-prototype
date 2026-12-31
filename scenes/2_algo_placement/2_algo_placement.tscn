@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://b8bnevcb2irv2"]
+
+[ext_resource type="Script" uid="uid://bm1g1vka8b3q4" path="res://scripts/2_algo_placement/2_algo_placement.gd" id="1_b3mbl"]
+[ext_resource type="Script" uid="uid://bhyo8yw162mvh" path="res://scripts/reusable/fps_label_manager.gd" id="1_q207h"]
+[ext_resource type="FontFile" uid="uid://c4wgwcff60h2g" path="res://models/font/font_1.ttf" id="2_twice"]
+[ext_resource type="Script" uid="uid://dxth3wro76nt5" path="res://scripts/2_algo_placement/reusable_overides/inventory_grid/inventory_grid_manager/refresh/refresh_contained_focus.gd" id="3_lsoah"]
+[ext_resource type="PackedScene" uid="uid://d10spjxj6yf0a" path="res://scenes/reusable/inventory_grid/inv_grid_manager/inv_grid_manager.tscn" id="3_twice"]
+[ext_resource type="PackedScene" uid="uid://b7dm22px8bovi" path="res://scenes/2_algo_placement/algo_controlls/algo_controlls.tscn" id="6_yftwa"]
+
+[node name="2AlgoPlacement" type="Control" unique_id=325743320]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_b3mbl")
+
+[node name="BG" type="ColorRect" parent="." unique_id=616895842]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 19
+size_flags_vertical = 19
+color = Color(1, 0.3647059, 1, 0.12156863)
+
+[node name="AlgoControlls" parent="." unique_id=823773425 instance=ExtResource("6_yftwa")]
+layout_mode = 1
+
+[node name="InvGridManager" parent="." unique_id=1025785325 instance=ExtResource("3_twice")]
+layout_mode = 1
+
+[node name="RefreshContainedFocus" parent="InvGridManager/Logic/Refresh" parent_id_path=PackedInt32Array(1025785325, 1514016358) index="2" unique_id=922555086]
+script = ExtResource("3_lsoah")
+
+[node name="ParentInvDragItem" type="Control" parent="." unique_id=861915922]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="FpsLabelManager" type="Control" parent="." unique_id=575060024]
+layout_mode = 1
+anchors_preset = 0
+script = ExtResource("1_q207h")
+
+[node name="Label" type="Label" parent="FpsLabelManager" unique_id=1082561194]
+texture_filter = 1
+layout_mode = 1
+offset_right = 270.0
+offset_bottom = 30.0
+offset_transform_enabled = true
+theme_override_fonts/font = ExtResource("2_twice")
+theme_override_font_sizes/font_size = 20
+text = "FPS- 100"
+vertical_alignment = 1
+
+[editable path="InvGridManager"]

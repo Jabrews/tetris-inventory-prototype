@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://buerw7d2fej32"]
+
+[ext_resource type="Script" uid="uid://d1vsybkdv2dl2" path="res://scripts/2_algo_placement/algo_controlls/algo_type_btn/algo_type_btn.gd" id="1_fdm2n"]
+[ext_resource type="Script" uid="uid://dgvbfgliwxkv1" path="res://scripts/2_algo_placement/algo_controlls/add_item_btn/helper_get_inventory_item.gd" id="1_p4uwe"]
+[ext_resource type="Script" uid="uid://cgxgdt46w0ghy" path="res://scripts/2_algo_placement/algo_controlls/reusable/handle_hover.gd" id="2_fdm2n"]
+[ext_resource type="Script" uid="uid://c2hwt82hniso" path="res://scripts/2_algo_placement/algo_controlls/reusable/handle_btn_pressed.gd" id="3_ed66a"]
+[ext_resource type="FontFile" uid="uid://c4wgwcff60h2g" path="res://models/font/font_1.ttf" id="4_cdte2"]
+
+[node name="AlgoTypeBtn" type="Control" unique_id=167495134]
+custom_minimum_size = Vector2(200, 75)
+custom_maximum_size = Vector2(200, 75)
+layout_mode = 3
+anchor_right = 0.156
+anchor_bottom = 0.104
+offset_right = 0.31999207
+offset_bottom = 0.11999512
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+size_flags_vertical = 4
+script = ExtResource("1_fdm2n")
+
+[node name="Logic" type="Node" parent="." unique_id=312346766]
+
+[node name="HelperGetInventoryItem" type="Node" parent="Logic" unique_id=325183483]
+script = ExtResource("1_p4uwe")
+
+[node name="HandleHover" type="Node" parent="Logic" unique_id=194273645]
+script = ExtResource("2_fdm2n")
+
+[node name="HandleBtnPressed" type="Node" parent="Logic" unique_id=1753931348]
+script = ExtResource("3_ed66a")
+
+[node name="HoverBorder" type="ColorRect" parent="." unique_id=1971700766]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.02, 1.05)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+mouse_filter = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="BG" type="ColorRect" parent="." unique_id=313663216]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.120973356, 0.43, 0.0516, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="AlgoTypeLabel" type="Label" parent="." unique_id=1701329892]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("4_cdte2")
+theme_override_font_sizes/font_size = 20
+text = "auto"
+horizontal_alignment = 1
+vertical_alignment = 1

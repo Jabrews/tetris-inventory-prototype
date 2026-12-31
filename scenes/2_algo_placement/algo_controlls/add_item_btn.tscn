@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://2foyrs3vrfo3"]
+
+[ext_resource type="FontFile" uid="uid://c4wgwcff60h2g" path="res://models/font/font_1.ttf" id="1_auayt"]
+[ext_resource type="Script" uid="uid://4uxtdix6w31x" path="res://scripts/2_algo_placement/algo_controlls/add_item_btn/add_item_btn.gd" id="1_elslm"]
+[ext_resource type="Script" uid="uid://dgvbfgliwxkv1" path="res://scripts/2_algo_placement/algo_controlls/add_item_btn/helper_get_inventory_item.gd" id="2_tjc3h"]
+[ext_resource type="Script" uid="uid://cgxgdt46w0ghy" path="res://scripts/2_algo_placement/algo_controlls/reusable/handle_hover.gd" id="3_j11or"]
+[ext_resource type="Script" uid="uid://c2hwt82hniso" path="res://scripts/2_algo_placement/algo_controlls/reusable/handle_btn_pressed.gd" id="4_4nsmx"]
+
+[node name="AddItemBtn" type="Control" unique_id=1729478537]
+custom_minimum_size = Vector2(200, 75)
+custom_maximum_size = Vector2(200, 75)
+layout_mode = 3
+anchor_right = 0.156
+anchor_bottom = 0.104
+offset_right = 0.31999207
+offset_bottom = 0.11999512
+pivot_offset_ratio = Vector2(0.5, 0.5)
+size_flags_vertical = 4
+script = ExtResource("1_elslm")
+metadata/_edit_use_anchors_ = true
+
+[node name="Logic" type="Node" parent="." unique_id=859936698]
+
+[node name="HelperGetInventoryItem" type="Node" parent="Logic" unique_id=989331450]
+script = ExtResource("2_tjc3h")
+
+[node name="HandleHover" type="Node" parent="Logic" unique_id=1771877714]
+script = ExtResource("3_j11or")
+
+[node name="HandleBtnPressed" type="Node" parent="Logic" unique_id=1168830993]
+script = ExtResource("4_4nsmx")
+
+[node name="HoverBorder" type="ColorRect" parent="." unique_id=2137301354]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.02, 1.05)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+mouse_filter = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="BG" type="ColorRect" parent="." unique_id=835147192]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.18, 0.103439994, 0.021600002, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="ItemTypeLabel" type="Label" parent="." unique_id=491652900]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_auayt")
+theme_override_font_sizes/font_size = 20
+text = "type"
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://d10spjxj6yf0a"]
+
+[ext_resource type="Script" uid="uid://dp03igcpfv03u" path="res://scripts/reusable/inventory_grid/inv_grid_manager/inv_grid_manager.gd" id="1_kmidb"]
+[ext_resource type="Script" uid="uid://b6f0jewiysrpe" path="res://scripts/reusable/inventory_grid/inv_grid_manager/initate_grid_blocks.gd" id="2_e4u5a"]
+[ext_resource type="Script" uid="uid://dfeb1yswpafkk" path="res://scripts/reusable/inventory_grid/inv_grid_manager/contained_item_manager.gd" id="3_m2n5h"]
+[ext_resource type="Script" uid="uid://bun362andry0v" path="res://scripts/reusable/inventory_grid/inv_grid_manager/refresh/refresh_block_contains_item.gd" id="4_g4qm8"]
+[ext_resource type="Script" uid="uid://dl2e37xku6n06" path="res://scripts/reusable/inventory_grid/inv_grid_manager/refresh/refresh_contained_items.gd" id="5_hmcro"]
+[ext_resource type="Script" uid="uid://d1cfrsj6icgtf" path="res://scripts/reusable/inventory_grid/inv_grid_manager/refresh/refresh_contained_focus.gd" id="6_p22xr"]
+[ext_resource type="Script" uid="uid://bt36nd6h883ny" path="res://scripts/reusable/inventory_grid/inv_grid_manager/focus/handle_focus_drag_origin_block.gd" id="7_l1os0"]
+[ext_resource type="Script" uid="uid://bo0ekovj7vmhk" path="res://scripts/reusable/inventory_grid/inv_grid_manager/focus/handle_focus_dropped_contained_item.gd" id="8_s46sc"]
+[ext_resource type="Script" uid="uid://2bojslg8hnn3" path="res://scripts/reusable/inventory_grid/inv_grid_manager/toggle_block_hover_available/toggle_block_hover_available.gd" id="9_8keuo"]
+[ext_resource type="Script" uid="uid://yhdxa8spxqve" path="res://scripts/reusable/inventory_grid/inv_grid_manager/toggle_block_hover_available/toggle_focus_repeat.gd" id="10_lionb"]
+
+[node name="InvGridManager" type="Control" unique_id=1025785325]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_kmidb")
+metadata/_edit_use_anchors_ = true
+
+[node name="Logic" type="Node" parent="." unique_id=1624509872]
+
+[node name="InitateGridBlocks" type="Node" parent="Logic" unique_id=1573868116]
+script = ExtResource("2_e4u5a")
+
+[node name="ContainedItemManager" type="Node" parent="Logic" unique_id=1951847345]
+script = ExtResource("3_m2n5h")
+
+[node name="Refresh" type="Node" parent="Logic" unique_id=1514016358]
+
+[node name="RefreshBlockContainsItem" type="Node" parent="Logic/Refresh" unique_id=839503591]
+script = ExtResource("4_g4qm8")
+
+[node name="RefreshContainedItems" type="Node" parent="Logic/Refresh" unique_id=155062461]
+script = ExtResource("5_hmcro")
+
+[node name="RefreshContainedFocus" type="Node" parent="Logic/Refresh" unique_id=922555086]
+script = ExtResource("6_p22xr")
+
+[node name="Focus" type="Node" parent="Logic" unique_id=559736337]
+
+[node name="HandleFocusDragOriginBlock" type="Node" parent="Logic/Focus" unique_id=412832497]
+script = ExtResource("7_l1os0")
+
+[node name="HandleFocusDroppedContainedItem" type="Node" parent="Logic/Focus" unique_id=471109028]
+script = ExtResource("8_s46sc")
+
+[node name="ToggleBlockHoverAvailable" type="Node" parent="Logic" unique_id=237271544]
+script = ExtResource("9_8keuo")
+
+[node name="ToggleFocusRepeat" type="Node" parent="Logic/ToggleBlockHoverAvailable" unique_id=1838718881]
+script = ExtResource("10_lionb")
+
+[node name="InventoryGrid" type="GridContainer" parent="." unique_id=1416434426]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/h_separation = 0
+theme_override_constants/v_separation = 0
+columns = 30
+
+[node name="ParentContainedInvItems" type="Control" parent="." unique_id=1108992631]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
