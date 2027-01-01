@@ -4,6 +4,7 @@ extends Control
 @onready var img_rect: TextureRect = $ImgRect
 @onready var parent_inventory_grid: GridContainer = $"../../InventoryGrid"
 @onready var hover_border: NinePatchRect = $BorderPatchRect
+@onready var backdrop_rect : TextureRect = $BackdropRect
 
 # config
 const BLOCK_SIZE: int = 32
@@ -26,6 +27,7 @@ func _ready() -> void:
 
 	img_rect.texture = item.item_img
 	img_rect.scale = item.item_img_scale_override
+	backdrop_rect.texture = item.backdrop_img
 
 	custom_minimum_size = item.item_size
 	size = item.item_size

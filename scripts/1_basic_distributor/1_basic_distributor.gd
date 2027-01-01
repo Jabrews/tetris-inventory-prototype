@@ -23,6 +23,7 @@ func _ready() -> void:
 			Vector2(288, 128),
 			Vector2(1, 1),
 			preload("res://models/inventory_items/crowbar/crowbar.png"),
+			preload("res://models/inventory_items/crowbar/backdrop_crowbar.png"),
 			{
 				0 : range(0, 9),
 				1 : range(0, 9),

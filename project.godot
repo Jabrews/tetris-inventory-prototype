@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="TetrisInventoryProto"
-run/main_scene="uid://b8bnevcb2irv2"
+run/main_scene="uid://c3hyivlyhnwog"
 config/features=PackedStringArray("4.8", "Forward Plus")
 
 [autoload]
@@ -20,6 +20,7 @@ GLInputManager="*uid://cerl6jaghvcjb"
 GLDragItemEventManager="*uid://c1xlba04mgwfw"
 GLInvGridManagerBus="*uid://dumxb5ddoqp80"
 GLDistributorBus="*uid://d08lsr8k7u001"
+GLAlgoControllsBus="*uid://0k7wxu87yueh"
 
 [debug]
 

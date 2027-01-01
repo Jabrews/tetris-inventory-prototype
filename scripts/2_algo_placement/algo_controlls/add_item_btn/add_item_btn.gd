@@ -20,4 +20,7 @@ func _ready() -> void:
 	item_type_label.text = d_inventory_item.item_type
 
 func _btn_pressed() :
+	
+	GLAlgoControllsBus.emit_signal('add_item_btn_pressed', d_inventory_item)	
+	
 	pass

@@ -23,6 +23,7 @@ func _ready() -> void:
 	)
 	
 	GLDragItemEventManager.connect('toggle_drag_item_event', _handle_toggle_drag_item_event)
+	GLInvGridManagerBus.connect('algo_placement_refresh_grid', refresh_grid)
 	
 	initate_grid_blocks._initate(d_inv_grid.grid_layout)
 	toggle_block_hover_available._toggle(false)

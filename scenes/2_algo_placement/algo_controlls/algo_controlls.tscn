@@ -1,7 +1,10 @@
 [gd_scene format=3 uid="uid://b7dm22px8bovi"]
 
 [ext_resource type="PackedScene" uid="uid://2foyrs3vrfo3" path="res://scenes/2_algo_placement/algo_controlls/add_item_btn.tscn" id="1_f0xc4"]
+[ext_resource type="Script" uid="uid://cqry415ulbmwo" path="res://scripts/2_algo_placement/algo_controlls/handle_add_btn_pressed/handle_add_item_btn_pressed.gd" id="1_rvtec"]
 [ext_resource type="PackedScene" uid="uid://buerw7d2fej32" path="res://scenes/2_algo_placement/algo_controlls/algo_type_btn.tscn" id="2_dfpsx"]
+[ext_resource type="Script" uid="uid://0cc4j52otwue" path="res://scripts/2_algo_placement/algo_controlls/handle_add_btn_pressed/handle_auto_placement.gd" id="2_m8k5m"]
+[ext_resource type="Script" uid="uid://drj1e8ixt6bc5" path="res://scripts/2_algo_placement/algo_controlls/handle_add_btn_pressed/handle_random_placement.gd" id="3_g8wen"]
 
 [node name="AlgoControlls" type="Control" unique_id=823773425]
 layout_mode = 3
@@ -12,6 +15,15 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Logic" type="Node" parent="." unique_id=1659609801]
+
+[node name="HandleAddItemBtnPressed" type="Node" parent="Logic" unique_id=1345719368]
+script = ExtResource("1_rvtec")
+
+[node name="HandleAutoPlacement" type="Node" parent="Logic/HandleAddItemBtnPressed" unique_id=411446255]
+script = ExtResource("2_m8k5m")
+
+[node name="HandleRandomPlacement" type="Node" parent="Logic/HandleAddItemBtnPressed" unique_id=1435550215]
+script = ExtResource("3_g8wen")
 
 [node name="ControllsHBox" type="HBoxContainer" parent="." unique_id=684354186]
 layout_mode = 1

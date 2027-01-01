@@ -1,7 +1,7 @@
 extends Node
 
 # components
-@onready var contained_inv_item_ps: PackedScene = preload("res://scenes/1_basic_distributor/inventory_item/contained_inv_item/contained_inv_item.tscn")
+@onready var contained_inv_item_ps: PackedScene = preload("res://scenes/reusable/contained_inv_item/contained_inv_item.tscn")
 
 @onready var parent_contained_inv_items: Control = $"../../../ParentContainedInvItems"
 @onready var parent_inventory_grid: GridContainer = $"../../../InventoryGrid"

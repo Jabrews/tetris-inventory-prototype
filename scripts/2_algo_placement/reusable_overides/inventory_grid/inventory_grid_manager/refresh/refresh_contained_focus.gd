@@ -159,11 +159,11 @@ func _refresh(
 		if below == null:
 			below = item
 
-		item.focus_neighbor_top = item.get_path_to(above)
-		item.focus_neighbor_bottom = item.get_path_to(below)
+		if above :
+			item.focus_neighbor_top = item.get_path_to(above)
+		if below : 
+			item.focus_neighbor_bottom = item.get_path_to(below)
 
-	# connect distributor to uppermost item
-	var top_item: Control = _get_top_item(items)
 
 	# TODO FIX
 	#distributor.focus_neighbor_bottom = (

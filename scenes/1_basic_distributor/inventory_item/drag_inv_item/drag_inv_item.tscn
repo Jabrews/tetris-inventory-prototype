@@ -8,7 +8,6 @@
 [ext_resource type="Script" uid="uid://bgl5vkmt0ivgv" path="res://scripts/1_basic_distributor/inventory_item/drag_inv_item/drag_inv_item/handle_dropped/compute_placed_block.gd" id="4_powxn"]
 [ext_resource type="Script" uid="uid://cewleb3pf7ds0" path="res://scripts/1_basic_distributor/inventory_item/drag_inv_item/drag_inv_item/handle_dropped/handle_dropped.gd" id="4_qhakd"]
 [ext_resource type="Texture2D" uid="uid://bfaadl6disktj" path="res://models/inventory_items/border/border.png" id="6_6txi8"]
-[ext_resource type="PackedScene" uid="uid://b7j7nv4l27pfm" path="res://scenes/1_basic_distributor/inventory_item/drag_inv_item/drag_grid_block.tscn" id="7_qhakd"]
 
 [sub_resource type="GDScript" id="GDScript_qhakd"]
 script/source = "extends Node
@@ -75,9 +74,6 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/h_separation = 0
 theme_override_constants/v_separation = 0
-
-[node name="DragGridBlock" parent="ParentDragGridBlocks" unique_id=574567410 instance=ExtResource("7_qhakd")]
-layout_mode = 2
 
 [node name="BorderPatchRect" type="NinePatchRect" parent="." unique_id=9093989]
 texture_filter = 1

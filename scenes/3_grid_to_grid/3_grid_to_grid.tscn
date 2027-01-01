@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://c3hyivlyhnwog"]
+
+[ext_resource type="Script" uid="uid://dhr23lq84qiig" path="res://scripts/3_grid_to_grid/3_grid_to_grid.gd" id="1_apput"]
+[ext_resource type="Script" uid="uid://bhyo8yw162mvh" path="res://scripts/reusable/fps_label_manager.gd" id="2_p3bif"]
+[ext_resource type="FontFile" uid="uid://c4wgwcff60h2g" path="res://models/font/font_1.ttf" id="3_yifft"]
+
+[node name="3GridToGrid" type="Control" unique_id=1546041521]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_apput")
+
+[node name="BG" type="ColorRect" parent="." unique_id=61301405]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 19
+size_flags_vertical = 19
+color = Color(1, 0.3647059, 1, 0.12156863)
+
+[node name="FpsLabelManager" type="Control" parent="." unique_id=1991806634]
+anchors_preset = 0
+script = ExtResource("2_p3bif")
+
+[node name="Label" type="Label" parent="FpsLabelManager" unique_id=1651845409]
+texture_filter = 1
+layout_mode = 1
+offset_right = 270.0
+offset_bottom = 30.0
+offset_transform_enabled = true
+theme_override_fonts/font = ExtResource("3_yifft")
+theme_override_font_sizes/font_size = 20
+text = "FPS- 100"
+vertical_alignment = 1

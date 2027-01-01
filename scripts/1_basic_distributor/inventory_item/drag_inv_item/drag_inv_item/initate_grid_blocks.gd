@@ -6,6 +6,10 @@ extends Node
 
 
 func _initate(grid_layout: Dictionary) -> void:
+	
+	# wait a quick second for parent grid to be repositioned 
+	await get_tree().process_frame
+	
 	# clear previous grid
 	for child in parent_drag_grid_blocks.get_children():
 		parent_drag_grid_blocks.remove_child(child)
