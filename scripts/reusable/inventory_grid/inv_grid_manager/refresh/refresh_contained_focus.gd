@@ -59,6 +59,7 @@ func _refresh(
 	contained_items: Array[ContainedInventoryItem],
 	grid_layout: Dictionary
 ) -> void:
+	
 
 	if GLDragItemEventManager.drag_event_active:
 		return

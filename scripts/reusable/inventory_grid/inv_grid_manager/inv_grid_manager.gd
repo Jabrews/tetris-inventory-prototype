@@ -1,8 +1,9 @@
 extends Node
 
 # components
+@export var parent_inventory_drag_item: Node
 @onready var initate_grid_blocks : Node = $Logic/InitateGridBlocks
-@onready var inventory_grid : GridContainer = $InventoryGrid
+@onready var block_grid : GridContainer = $BlockGrid
 @onready var toggle_block_hover_available : Node = $Logic/ToggleBlockHoverAvailable
 @onready var parent_scene : Control = $".."
 # refresh components

@@ -2,15 +2,14 @@ extends Node
 
 # components
 @onready var parent_drag_item: Control =$"../.."
-@onready var inventory_grid: GridContainer = $"../../../../InvGridManager/InventoryGrid"
 
 @export var snap_margin: float = 4.0
 
 var input_type: String = "keyboard"
 
-
 func _ready() -> void:
 	input_type = GLInputManager.input_type
+	
 
 
 func _process(_delta: float) -> void:
@@ -39,17 +38,17 @@ func _process(_delta: float) -> void:
 
 func _get_snap_position(mouse_position: Vector2) -> Vector2:
 	
-	if not is_instance_valid(inventory_grid):
+	if not is_instance_valid(parent_drag_item.block_grid):
 		return mouse_position
 
 	# outside inventory: allow free movement
-	if not inventory_grid.get_global_rect().grow(snap_margin).has_point(mouse_position):
+	if not parent_drag_item.block_grid.get_global_rect().grow(snap_margin).has_point(mouse_position):
 		return mouse_position
 
 	var closest_distance: float = INF
 	var snap_position: Vector2 = mouse_position
 
-	for block in inventory_grid.get_children():
+	for block in parent_drag_item.block_grid.get_children():
 		var rect: Rect2 = block.get_global_rect()
 
 		if not rect.grow(snap_margin).has_point(mouse_position):

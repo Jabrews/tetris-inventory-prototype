@@ -4,6 +4,7 @@ extends Node
 @onready var handle_hover_available: Node = $Logic/HandleHoverAvailable
 @onready var distributor_item_parent : HBoxContainer =$DistributorItemParent
 @onready var distributor_inventory_item_ps : PackedScene = preload("res://scenes/1_basic_distributor/distributor/distributor_inv_item/distributor_inv_item.tscn")
+@onready var block_grid : GridContainer = $"../InvGridManager/BlockGrid"
 
 var event_active : bool = false
 
@@ -58,6 +59,7 @@ func _ready() :
 	for distributor_inventory_item : InventoryItem in distributor_inventory_items : 
 		var item_instance : Control = distributor_inventory_item_ps.instantiate()
 		item_instance.d_inventory_item = distributor_inventory_item
+		item_instance.block_grid = block_grid
 		distributor_item_parent.add_child(item_instance)	
 		
 	# grab default focus on first child

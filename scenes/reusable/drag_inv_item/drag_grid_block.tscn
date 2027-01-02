@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b7j7nv4l27pfm"]
 
-[ext_resource type="Script" uid="uid://cxmrxcjstb5h1" path="res://scripts/1_basic_distributor/inventory_item/drag_inv_item/drag_grid_block/drag_grid_block.gd" id="1_exmwp"]
+[ext_resource type="Script" uid="uid://cxmrxcjstb5h1" path="res://scripts/reusable/drag_inv_item/drag_grid_block/drag_grid_block.gd" id="1_exmwp"]
 
 [node name="DragGridBlock" type="Control" unique_id=574567410]
 custom_minimum_size = Vector2(32, 32)

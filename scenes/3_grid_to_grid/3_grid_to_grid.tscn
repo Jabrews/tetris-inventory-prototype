@@ -1,8 +1,14 @@
 [gd_scene format=3 uid="uid://c3hyivlyhnwog"]
 
 [ext_resource type="Script" uid="uid://dhr23lq84qiig" path="res://scripts/3_grid_to_grid/3_grid_to_grid.gd" id="1_apput"]
+[ext_resource type="Script" uid="uid://bwsuqs44v07wa" path="res://scripts/3_grid_to_grid/logic/handle_drag_event/toggle_grid_blocks_hover_available.gd" id="2_dtyfr"]
 [ext_resource type="Script" uid="uid://bhyo8yw162mvh" path="res://scripts/reusable/fps_label_manager.gd" id="2_p3bif"]
+[ext_resource type="Script" uid="uid://xwr38f21mocu" path="res://scripts/3_grid_to_grid/logic/handle_drag_event/toggle_focus_repeat.gd" id="3_ka3wt"]
 [ext_resource type="FontFile" uid="uid://c4wgwcff60h2g" path="res://models/font/font_1.ttf" id="3_yifft"]
+[ext_resource type="Script" uid="uid://b7yi0etux6s8p" path="res://scripts/3_grid_to_grid/logic/refresh_contained_local_focus.gd" id="4_xfss6"]
+[ext_resource type="Script" uid="uid://u8jqjvaeeah0" path="res://scripts/3_grid_to_grid/parent_inv_drag_item.gd" id="4_yifft"]
+[ext_resource type="PackedScene" uid="uid://dbx1k8jsjedq6" path="res://scenes/3_grid_to_grid/grids/stash_grid_manager/stash_grid_manager.tscn" id="7_12x1h"]
+[ext_resource type="PackedScene" uid="uid://cdgwsf176mte0" path="res://scenes/3_grid_to_grid/grids/container_grid_manager/container_grid_manager.tscn" id="8_4h6qk"]
 
 [node name="3GridToGrid" type="Control" unique_id=1546041521]
 layout_mode = 3
@@ -12,6 +18,23 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_apput")
+
+[node name="Logic" type="Node" parent="." unique_id=2040441409]
+
+[node name="HandleDragEvent" type="Node" parent="Logic" unique_id=101305701]
+
+[node name="ToggleFocusGridBlocks" type="Node" parent="Logic/HandleDragEvent" unique_id=1371747440]
+script = ExtResource("2_dtyfr")
+
+[node name="ToggleFocusRepeat" type="Node" parent="Logic/HandleDragEvent" unique_id=949902507]
+script = ExtResource("3_ka3wt")
+
+[node name="RefreshContainedLocalFocus" type="Node" parent="Logic" unique_id=1137163895]
+script = ExtResource("4_xfss6")
+
+[node name="GrabFocusGridBlock" type="Node" parent="Logic" unique_id=548147814]
+
+[node name="GrabFocusContainedItem" type="Node" parent="Logic" unique_id=277536717]
 
 [node name="BG" type="ColorRect" parent="." unique_id=61301405]
 layout_mode = 1
@@ -38,3 +61,29 @@ theme_override_fonts/font = ExtResource("3_yifft")
 theme_override_font_sizes/font_size = 20
 text = "FPS- 100"
 vertical_alignment = 1
+
+[node name="StashGridManager" parent="." unique_id=640106408 instance=ExtResource("7_12x1h")]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.025
+anchor_top = 0.05
+anchor_right = 0.45
+anchor_bottom = 0.98333335
+metadata/_edit_use_anchors_ = true
+
+[node name="ContainerGridManager" parent="." unique_id=522920623 instance=ExtResource("8_4h6qk")]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.55
+anchor_top = 0.094444446
+anchor_right = 0.975
+anchor_bottom = 0.9388889
+metadata/_edit_use_anchors_ = true
+
+[node name="ParentInvDragItem" type="Control" parent="." unique_id=1990550054 node_paths=PackedStringArray("stash_grid_manager", "container_grid_manager")]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("4_yifft")
+stash_grid_manager = NodePath("../StashGridManager")
+container_grid_manager = NodePath("../ContainerGridManager")

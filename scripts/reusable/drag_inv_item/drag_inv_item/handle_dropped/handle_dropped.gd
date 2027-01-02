@@ -25,12 +25,11 @@ func _initate_target_placement_score(grid_layout : Dictionary) :
 
 # handle dropped
 func _handle() -> void:
-
+	
 	var item_to_focus: ContainedInventoryItem = null
 
 	# placement successful
 	if curr_placement_score == target_placement_score:
-
 		var placed_block: Vector2i = compute_placed_block._compute()
 
 		item_to_focus = ContainedInventoryItem.new(
@@ -69,7 +68,6 @@ func _handle() -> void:
 	else : 
 		GLDistributorBus.emit_signal('call_default_focus')
 
-	# kill instance
 	parent_drag_inv_item.queue_free()
 	
 	

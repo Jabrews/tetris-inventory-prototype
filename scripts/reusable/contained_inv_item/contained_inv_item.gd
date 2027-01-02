@@ -2,9 +2,10 @@ extends Control
 
 # components
 @onready var img_rect: TextureRect = $ImgRect
-@onready var parent_inventory_grid: GridContainer = $"../../InventoryGrid"
 @onready var hover_border: NinePatchRect = $BorderPatchRect
 @onready var backdrop_rect : TextureRect = $BackdropRect
+var parent_inv_drag_item : Control
+var c_block_grid: GridContainer 
 
 # config
 const BLOCK_SIZE: int = 32
@@ -15,7 +16,12 @@ var is_hovered: bool = false
 var drag_event_active: bool = false
 
 
+
 func _ready() -> void:
+	
+	if not c_block_grid : 
+		push_error('unable to find block grid')
+		print_stack()
 
 	# NOTICE
 	# pivot for contained item is top left
@@ -73,11 +79,11 @@ func _place_item() -> void:
 	var placed_block: Vector2i = d_contained_inventory_item.placed_block
 
 	var index: int = (
-		placed_block.y * parent_inventory_grid.columns
+		placed_block.y * c_block_grid.columns
 		+ placed_block.x
 	)
 
-	var block: Control = parent_inventory_grid.get_child(index)
+	var block: Control = c_block_grid.get_child(index)
 
 	# center of the saved inventory block
 	var target_position: Vector2 = (

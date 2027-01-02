@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://dbx1k8jsjedq6"]
+
+[ext_resource type="Script" uid="uid://blf3w3253oi25" path="res://scripts/3_grid_to_grid/grids/stash_grid_manager/stash_grid_manager.gd" id="1_dfoyi"]
+[ext_resource type="Script" uid="uid://b4ij1ilqqbxvk" path="res://scripts/3_grid_to_grid/grids/reusable/initate_grid_blocks.gd" id="2_80p64"]
+[ext_resource type="Script" uid="uid://c5mnoamwvv7ul" path="res://scripts/3_grid_to_grid/grids/reusable/contained_item_manager.gd" id="3_80p64"]
+[ext_resource type="Script" uid="uid://dw5jm7xatfk31" path="res://scripts/3_grid_to_grid/grids/reusable/refresh/handle_refresh.gd" id="4_58xbb"]
+[ext_resource type="Script" uid="uid://bq6pcut5akken" path="res://scripts/3_grid_to_grid/grids/reusable/refresh/refresh_block_contains_item.gd" id="5_oxjfc"]
+[ext_resource type="Script" uid="uid://byh5hpghjcxhh" path="res://scripts/3_grid_to_grid/grids/reusable/refresh/refresh_contained_items.gd" id="6_chfp6"]
+
+[node name="StashGridManager" type="Control" unique_id=640106408]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_dfoyi")
+
+[node name="Logic" type="Node" parent="." unique_id=1202642070]
+
+[node name="InitateGridBlocks" type="Node" parent="Logic" unique_id=553406198 node_paths=PackedStringArray("parent_block_grid")]
+script = ExtResource("2_80p64")
+parent_block_grid = NodePath("../../ScrollContainer/ContainerParent/BlockGrid")
+
+[node name="ContainedItemManager" type="Node" parent="Logic" unique_id=999456942]
+script = ExtResource("3_80p64")
+
+[node name="HandleRefresh" type="Node" parent="Logic" unique_id=975727643]
+script = ExtResource("4_58xbb")
+
+[node name="RefreshBlockContainsItem" type="Node" parent="Logic/HandleRefresh" unique_id=1041051746 node_paths=PackedStringArray("block_grid")]
+script = ExtResource("5_oxjfc")
+block_grid = NodePath("../../../ScrollContainer/ContainerParent/BlockGrid")
+
+[node name="RefreshContainedItems" type="Node" parent="Logic/HandleRefresh" unique_id=2137523253 node_paths=PackedStringArray("parent_contained_inv_items", "block_grid")]
+script = ExtResource("6_chfp6")
+parent_contained_inv_items = NodePath("../../../ScrollContainer/ContainerParent/ParentContainedItems")
+block_grid = NodePath("../../../ScrollContainer/ContainerParent/BlockGrid")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=869303646]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+layout_direction = 3
+
+[node name="ContainerParent" type="CenterContainer" parent="ScrollContainer" unique_id=605670884]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="BlockGrid" type="GridContainer" parent="ScrollContainer/ContainerParent" unique_id=1146397047]
+layout_mode = 2
+layout_direction = 2
+theme_override_constants/h_separation = 0
+theme_override_constants/v_separation = 0
+columns = 30
+
+[node name="ParentContainedItems" type="Control" parent="ScrollContainer/ContainerParent" unique_id=133366649]
+layout_mode = 2

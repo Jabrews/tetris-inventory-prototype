@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://cdgwsf176mte0"]
+
+[ext_resource type="Script" uid="uid://biiiocjivvg44" path="res://scripts/3_grid_to_grid/grids/container_grid_manager/container_grid_manager.gd" id="1_oqkxq"]
+[ext_resource type="Script" uid="uid://b4ij1ilqqbxvk" path="res://scripts/3_grid_to_grid/grids/reusable/initate_grid_blocks.gd" id="2_8r36h"]
+[ext_resource type="Script" uid="uid://b2a7v7evi3u8u" path="res://scripts/3_grid_to_grid/grids/container_grid_manager/initate_contained_items.gd" id="2_xdanl"]
+[ext_resource type="Script" uid="uid://c5mnoamwvv7ul" path="res://scripts/3_grid_to_grid/grids/reusable/contained_item_manager.gd" id="3_xybh4"]
+[ext_resource type="Script" uid="uid://dw5jm7xatfk31" path="res://scripts/3_grid_to_grid/grids/reusable/refresh/handle_refresh.gd" id="5_ghscr"]
+[ext_resource type="Script" uid="uid://bq6pcut5akken" path="res://scripts/3_grid_to_grid/grids/reusable/refresh/refresh_block_contains_item.gd" id="6_lkbht"]
+[ext_resource type="Script" uid="uid://byh5hpghjcxhh" path="res://scripts/3_grid_to_grid/grids/reusable/refresh/refresh_contained_items.gd" id="7_e6m76"]
+
+[node name="ContainerGridManager" type="Control" unique_id=522920623]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_oqkxq")
+
+[node name="Logic" type="Node" parent="." unique_id=845199180]
+
+[node name="InitateContainedItems" type="Node" parent="Logic" unique_id=1765715955]
+script = ExtResource("2_xdanl")
+
+[node name="InitateGridBlocks" type="Node" parent="Logic" unique_id=1711055171 node_paths=PackedStringArray("parent_block_grid")]
+script = ExtResource("2_8r36h")
+parent_block_grid = NodePath("../../BlockGrid")
+
+[node name="ContainedItemManager" type="Node" parent="Logic" unique_id=1316515639]
+script = ExtResource("3_xybh4")
+
+[node name="HandleRefresh" type="Node" parent="Logic" unique_id=185006565]
+script = ExtResource("5_ghscr")
+
+[node name="RefreshBlockContainsItem" type="Node" parent="Logic/HandleRefresh" unique_id=1193470897 node_paths=PackedStringArray("block_grid")]
+script = ExtResource("6_lkbht")
+block_grid = NodePath("../../../BlockGrid")
+
+[node name="RefreshContainedItems" type="Node" parent="Logic/HandleRefresh" unique_id=7826432 node_paths=PackedStringArray("parent_contained_inv_items", "block_grid")]
+script = ExtResource("7_e6m76")
+parent_contained_inv_items = NodePath("../../../ParentContainedItems")
+block_grid = NodePath("../../../BlockGrid")
+
+[node name="BlockGrid" type="GridContainer" parent="." unique_id=852570237]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/h_separation = 0
+theme_override_constants/v_separation = 0
+columns = 30
+
+[node name="ParentContainedItems" type="Control" parent="." unique_id=582128117]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0

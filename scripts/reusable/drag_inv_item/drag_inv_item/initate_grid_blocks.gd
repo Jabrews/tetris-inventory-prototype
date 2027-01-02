@@ -1,8 +1,8 @@
 extends Node
 
 # components
-@onready var parent_drag_grid_blocks: GridContainer = $"../../ParentDragGridBlocks"
-@onready var drag_grid_block_ps: PackedScene = preload("res://scenes/1_basic_distributor/inventory_item/drag_inv_item/drag_grid_block.tscn")
+@onready var drag_grid_blocks : GridContainer = $"../../DragGridBlocks"
+@onready var drag_grid_block_ps: PackedScene = preload("res://scenes/reusable/drag_inv_item/drag_grid_block.tscn")
 
 
 func _initate(grid_layout: Dictionary) -> void:
@@ -11,8 +11,8 @@ func _initate(grid_layout: Dictionary) -> void:
 	await get_tree().process_frame
 	
 	# clear previous grid
-	for child in parent_drag_grid_blocks.get_children():
-		parent_drag_grid_blocks.remove_child(child)
+	for child in drag_grid_blocks.get_children():
+		drag_grid_blocks.remove_child(child)
 		child.queue_free()
 
 	var rows: int = 0
@@ -28,7 +28,7 @@ func _initate(grid_layout: Dictionary) -> void:
 	if columns == 0:
 		return
 
-	parent_drag_grid_blocks.columns = columns
+	drag_grid_blocks.columns = columns
 
 	# create grid blocks
 	for y in range(rows):
@@ -40,4 +40,4 @@ func _initate(grid_layout: Dictionary) -> void:
 			else:
 				block.grid_type = "empty"
 
-			parent_drag_grid_blocks.add_child(block)
+			drag_grid_blocks.add_child(block)

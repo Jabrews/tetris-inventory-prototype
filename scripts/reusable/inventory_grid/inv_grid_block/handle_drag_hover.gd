@@ -1,7 +1,7 @@
 extends Node
 
 # components
-@onready var parent_inv_grid_block: Control = $"../.."
+@onready var parent_inv_grid_block: Control =$"../.."
 @onready var detect_rect: ColorRect = $"../../DetectRect"
 @onready var accept_rect: ColorRect = $"../../DetermineRects/AcceptRect"
 @onready var deny_rect: ColorRect = $"../../DetermineRects/DenyRect"
@@ -23,11 +23,12 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	var inventory_rect := _get_rect(detect_rect)
 
-	for inv_drag_item in parent_inv_grid_block.parent_inv_drag_item.get_children():
-		for drag_grid_block in inv_drag_item.parent_drag_grid_blocks.get_children():
+	for inv_drag_item in parent_inv_grid_block.parent_inventory_drag_item.get_children():
+		for drag_grid_block in inv_drag_item.drag_grid_blocks.get_children():
 
 			if not (drag_grid_block is Control):
 				continue
+			
 
 			if drag_grid_block.grid_type == "empty":
 				continue

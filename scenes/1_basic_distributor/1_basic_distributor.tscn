@@ -29,8 +29,9 @@ color = Color(1, 0.3647059, 1, 0.12156863)
 [node name="DistributorManager" parent="." unique_id=425142878 instance=ExtResource("1_ykqr6")]
 layout_mode = 1
 
-[node name="InvGridManager" parent="." unique_id=1025785325 instance=ExtResource("2_udxlw")]
+[node name="InvGridManager" parent="." unique_id=1025785325 node_paths=PackedStringArray("parent_inventory_drag_item") instance=ExtResource("2_udxlw")]
 layout_mode = 1
+parent_inventory_drag_item = NodePath("../ParentInvDragItem")
 
 [node name="ParentInvDragItem" type="Control" parent="." unique_id=1117749139]
 layout_mode = 1

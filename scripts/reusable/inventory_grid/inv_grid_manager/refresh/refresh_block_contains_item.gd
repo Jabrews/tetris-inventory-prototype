@@ -1,7 +1,7 @@
 extends Node
 
 # components
-@onready var inventory_grid: GridContainer = $"../../../InventoryGrid"
+@onready var block_grid : GridContainer = $"../../../BlockGrid"
 
 
 func _refresh(
@@ -9,9 +9,10 @@ func _refresh(
 	grid_layout: Dictionary
 ) -> void:
 	
+	
 
 	# reset grid blocks
-	for block in inventory_grid.get_children():
+	for block in block_grid.get_children():
 		block.d_contained_item = null
 		block.modulate = Color.WHITE
 
@@ -39,8 +40,8 @@ func _refresh(
 				if not (cell.x in grid_layout.get(cell.y, [])):
 					continue
 
-				var index: int = cell.y * inventory_grid.columns + cell.x
-				var block = inventory_grid.get_child(index)
+				var index: int = cell.y * block_grid.columns + cell.x
+				var block = block_grid.get_child(index)
 
 				block.d_contained_item = contained_item
 				block.modulate = Color.RED

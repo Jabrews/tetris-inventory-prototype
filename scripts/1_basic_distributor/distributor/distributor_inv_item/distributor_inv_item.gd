@@ -2,6 +2,8 @@ extends Control
 
 # components 
 @onready var img_rect : TextureRect = $ImgRect
+var block_grid : GridContainer
+
 
 var d_inventory_item : InventoryItem
 var is_hovered : bool = false

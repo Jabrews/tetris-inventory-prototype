@@ -2,8 +2,6 @@ extends Node
 
 # components
 @onready var parent_drag_item : Control = $"../../.."
-@onready var inventory_grid_manager : Control = $"../../../../../InvGridManager"
-
 
 func _compute() -> Vector2i:
 	
@@ -15,15 +13,16 @@ func _compute() -> Vector2i:
 		parent_drag_item.get_global_transform() * parent_drag_item.pivot_offset
 	)
 	
-	var inventory_grid : GridContainer = inventory_grid_manager.inventory_grid
+	
+	var block_grid : GridContainer = parent_drag_item.block_grid
 
-	for block in inventory_grid.get_children():
+	for block in block_grid.get_children():
 		if block.get_global_rect().has_point(pivot_position):
 			var index: int = block.get_index()
 
 			return Vector2i(
-				index % inventory_grid.columns,
-				floori(float(index) / inventory_grid.columns)
+				index % block_grid.columns,
+				floori(float(index) / block_grid.columns)
 			)
 			
 	return Vector2i(-1, -1)

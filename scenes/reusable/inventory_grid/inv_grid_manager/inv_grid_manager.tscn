@@ -24,8 +24,10 @@ metadata/_edit_use_anchors_ = true
 
 [node name="Logic" type="Node" parent="." unique_id=1624509872]
 
-[node name="InitateGridBlocks" type="Node" parent="Logic" unique_id=1573868116]
+[node name="InitateGridBlocks" type="Node" parent="Logic" unique_id=1573868116 node_paths=PackedStringArray("block_grid", "parent_grid_manager")]
 script = ExtResource("2_e4u5a")
+block_grid = NodePath("../../BlockGrid")
+parent_grid_manager = NodePath("../..")
 
 [node name="ContainedItemManager" type="Node" parent="Logic" unique_id=1951847345]
 script = ExtResource("3_m2n5h")
@@ -55,7 +57,7 @@ script = ExtResource("9_8keuo")
 [node name="ToggleFocusRepeat" type="Node" parent="Logic/ToggleBlockHoverAvailable" unique_id=1838718881]
 script = ExtResource("10_lionb")
 
-[node name="InventoryGrid" type="GridContainer" parent="." unique_id=1416434426]
+[node name="BlockGrid" type="GridContainer" parent="." unique_id=1416434426]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5

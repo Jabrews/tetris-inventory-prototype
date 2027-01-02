@@ -1,7 +1,7 @@
 extends Node
 
 # components
-@onready var inventory_grid: GridContainer = $"../../../InventoryGrid"
+@onready var block_grid : GridContainer = $"../../../BlockGrid"
 @onready var parent_inv_grid_manager: Control =$"../../.."
 
 
@@ -19,7 +19,7 @@ func _handle_focus_drag_origin_block(placed_block: Vector2i) -> void:
 		
 	# only when distbutor. because no placed block
 	if placed_block == Vector2i.ZERO:
-		inventory_grid.get_child(1).grab_focus()
+		block_grid.get_child(1).grab_focus()
 		return
 		
 
@@ -34,14 +34,14 @@ func _handle_focus_drag_origin_block(placed_block: Vector2i) -> void:
 
 	# convert grid coordinates into child index
 	var index: int = (
-		placed_block.y * inventory_grid.columns
+		placed_block.y * block_grid.columns
 		+ placed_block.x
 	)
 
-	if index >= inventory_grid.get_child_count():
+	if index >= block_grid.get_child_count():
 		return
 
 	# grab corresponding grid block focus
-	var block: Control = inventory_grid.get_child(index)
+	var block: Control = block_grid.get_child(index)
 
 	block.grab_focus.call_deferred()

@@ -21,6 +21,7 @@ GLDragItemEventManager="*uid://c1xlba04mgwfw"
 GLInvGridManagerBus="*uid://dumxb5ddoqp80"
 GLDistributorBus="*uid://d08lsr8k7u001"
 GLAlgoControllsBus="*uid://0k7wxu87yueh"
+GLGridManagersBus="*uid://dts5jvy6i5xxy"
 
 [debug]
 

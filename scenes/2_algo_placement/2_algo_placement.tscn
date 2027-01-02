@@ -30,8 +30,9 @@ color = Color(1, 0.3647059, 1, 0.12156863)
 [node name="AlgoControlls" parent="." unique_id=823773425 instance=ExtResource("6_yftwa")]
 layout_mode = 1
 
-[node name="InvGridManager" parent="." unique_id=1025785325 instance=ExtResource("3_twice")]
+[node name="InvGridManager" parent="." unique_id=1025785325 node_paths=PackedStringArray("parent_inventory_drag_item") instance=ExtResource("3_twice")]
 layout_mode = 1
+parent_inventory_drag_item = NodePath("../ParentInvDragItem")
 
 [node name="RefreshContainedFocus" parent="InvGridManager/Logic/Refresh" parent_id_path=PackedInt32Array(1025785325, 1514016358) index="2" unique_id=922555086]
 script = ExtResource("3_lsoah")
